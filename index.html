@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airon Noel Eusebio — Portfolio</title>
+  <style>
+    /* ── Variables ── */
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f5f5f5;
+      --text: #111111;
+      --text-muted: #666666;
+      --border: #e0e0e0;
+      --accent: #111111;
+      --accent-hover: #333333;
+      --card-bg: #fafafa;
+      --toggle-bg: #e0e0e0;
+      --toggle-thumb: #ffffff;
+      --shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0e0e0e;
+      --bg-subtle: #1a1a1a;
+      --text: #f0f0f0;
+      --text-muted: #888888;
+      --border: #2a2a2a;
+      --accent: #f0f0f0;
+      --accent-hover: #cccccc;
+      --card-bg: #161616;
+      --toggle-bg: #444444;
+      --toggle-thumb: #f0f0f0;
+      --shadow: 0 2px 16px rgba(0,0,0,0.4);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Dark Mode Toggle ── */
+    .toggle-btn {
+      background: var(--toggle-bg);
+      border: none;
+      border-radius: 20px;
+      width: 44px;
+      height: 24px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+    .toggle-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--toggle-thumb);
+      transition: transform 0.3s, background 0.3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    [data-theme="dark"] .toggle-btn::after {
+      transform: translateX(20px);
+    }
+
+    /* ── Layout ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 760px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: -0.02em;
+      transform: translateY(-50%);
+      font-size: clamp(9rem, 22vw, 18rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--border);
+      text-stroke: 1.5px var(--border);
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      align-items: end;
+      gap: 0 3rem;
+      width: 100%;
+    }
+    .hero-content {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      padding-bottom: 1rem;
+    }
+    .hero-photo-wrap {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+    .hero-photo {
+      display: block;
+      width: clamp(220px, 28vw, 380px);
+      height: clamp(280px, 36vw, 480px);
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      box-shadow: 8px 12px 40px rgba(0,0,0,0.15);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-size: clamp(2.75rem, 6vw, 5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+      max-width: 400px;
+    }
+    .hero-title strong { color: var(--text); font-weight: 600; }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: opacity 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.8; }
+
+    @media (max-width: 640px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: 2rem;
+      }
+      .hero-photo-wrap { grid-column: 1; grid-row: 1; }
+      .hero-content    { grid-column: 1; grid-row: 2; }
+      .hero-photo {
+        width: 100%;
+        height: 300px;
+        border-radius: 12px;
+      }
+      .hero-bg-text { font-size: 5rem; }
+    }
+    .hero-greeting {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-name {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .hero-title strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: opacity 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.8; }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── About ── */
+    #about .about-text {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    #about .about-text strong { color: var(--text); }
+
+    /* ── What I Do ── */
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .service-card {
+      flex: 0 1 200px;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .service-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .service-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .service-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Work / Carousel ── */
+    .carousel-wrapper {
+      position: relative;
+      margin-top: 2rem;
+    }
+    .carousel-track-outer {
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 1rem;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .carousel-slide {
+      flex: 0 0 calc(33.333% - 0.667rem);
+      min-width: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .carousel-slide:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    .carousel-slide img {
+      width: 100%;
+      aspect-ratio: 9/16;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-subtle);
+    }
+    .carousel-slide .slide-placeholder {
+      width: 100%;
+      aspect-ratio: 9/16;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+    .carousel-slide .slide-placeholder span { font-size: 2rem; }
+
+    /* Arrow buttons */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .carousel-btn:hover { background: var(--bg-subtle); }
+    .carousel-btn:disabled { opacity: 0.3; cursor: default; }
+    .carousel-btn.prev { left: -20px; }
+    .carousel-btn.next { right: -20px; }
+
+    /* Dots */
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 1.25rem;
+    }
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-dot.active {
+      background: var(--text);
+      transform: scale(1.3);
+    }
+
+    /* Counter */
+    .carousel-counter {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 700px) {
+      .carousel-slide { flex: 0 0 calc(50% - 0.5rem); }
+      .carousel-btn.prev { left: -12px; }
+      .carousel-btn.next { right: -12px; }
+    }
+    @media (max-width: 420px) {
+      .carousel-slide { flex: 0 0 85%; }
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img {
+      max-height: 90vh;
+      max-width: 90vw;
+      border-radius: 10px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-arrow:hover { background: rgba(255,255,255,0.25); }
+    .lightbox-arrow.prev { left: 1rem; }
+    .lightbox-arrow.next { right: 1rem; }
+    .lightbox-counter {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.8125rem;
+    }
+
+    /* ── Websites ── */
+    .websites-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 480px) {
+      .websites-grid { grid-template-columns: 1fr; }
+    }
+    .website-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .website-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+      border-color: var(--text-muted);
+    }
+    .website-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      object-position: top;
+      background: var(--bg-subtle);
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+    .website-thumb-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .website-card-body {
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .website-card-left { display: flex; flex-direction: column; gap: 0.2rem; }
+    .website-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+    .website-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .website-url {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .website-arrow {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      transition: transform 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+    .website-card:hover .website-arrow {
+      transform: translate(2px, -2px);
+      color: var(--text);
+    }
+
+    /* ── Videos ── */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .video-card { display: flex; flex-direction: column; gap: 0.5rem; }
+    .video-part {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    @media (max-width: 700px) {
+      .videos-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+    }
+    .contact-heading {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .contact-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--bg);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-link:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      section { padding: 4rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Airon Eusebio</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#websites">Websites</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#thumbnails">Thumbnails</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode"></button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+<div class="hero-inner">
+        <div class="hero-content">
+          <span class="hero-tag">Social Media · Video · Strategy</span>
+          <h1 class="hero-name">Airon Noel<br/>Eusebio</h1>
+          <p class="hero-title">
+            <strong>Social Media Manager</strong> &amp; <strong>Video Editor</strong><br/>
+            I create content that gets views, builds followings, and grows brands.
+          </p>
+          <a href="#work" class="hero-cta">See My Work ↓</a>
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="images/profile.JPG" alt="Airon Noel Eusebio" class="hero-photo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">About</p>
+      <p class="about-text">
+        I'm a <strong>Social Media Manager</strong> and <strong>Video Editor</strong> with a background as a
+        <strong>Software Engineer</strong> — a rare combination that lets me blend creativity with a
+        technical edge. I edit <strong>Instagram Reels, TikToks, and long-form YouTube videos</strong>,
+        design <strong>thumbnails</strong>, and manage full social media pages from strategy to execution.
+        I'm also knowledgeable in <strong>Squarespace, Wix, and other SaaS website platforms</strong>.
+        I've managed multiple pages, built content strategies, and produced videos that consistently
+        <strong>capture attention, retain viewers, and drive real growth</strong> for brands and creators.
+      </p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <p class="section-label">What I Do</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🎬</div>
+          <h3 class="service-title">Video Editing</h3>
+          <p class="service-desc">Instagram Reels, TikToks, and long-form YouTube videos — edited for hooks, retention, and shares.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🖼️</div>
+          <h3 class="service-title">Thumbnails & Graphics</h3>
+          <p class="service-desc">Eye-catching YouTube thumbnails and social graphics designed to drive clicks and views.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3 class="service-title">Social Media Management</h3>
+          <p class="service-desc">Full-page management — strategy, scheduling, engagement, and growth across platforms.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <h3 class="service-title">Content Strategy</h3>
+          <p class="service-desc">Data-informed content plans that grow followers, increase reach, and convert audiences.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌐</div>
+          <h3 class="service-title">Website Management</h3>
+          <p class="service-desc">Knowledgeable in Squarespace, Wix, and other SaaS platforms for managing and updating web presence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- WEBSITES -->
+  <section id="websites">
+    <div class="container">
+      <p class="section-label">Websites I Manage</p>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">
+        Live websites I currently manage and maintain for clients.
+      </p>
+      <div class="websites-grid">
+        <a href="https://raileymolinario.com" target="_blank" class="website-card">
+          <img src="images/site-railey.png" alt="raileymolinario.com" class="website-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="website-thumb-placeholder" style="display:none;">🌐</div>
+          <div class="website-card-body">
+            <div class="website-card-left">
+              <span class="website-name">Railey Molinario</span>
+              <span class="website-url">raileymolinario.com</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="website-dot"></span>
+              <span class="website-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+        <a href="https://laxplaybook.com" target="_blank" class="website-card">
+          <img src="images/site-lax.png" alt="laxplaybook.com" class="website-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="website-thumb-placeholder" style="display:none;">🌐</div>
+          <div class="website-card-body">
+            <div class="website-card-left">
+              <span class="website-name">LAX Playbook</span>
+              <span class="website-url">laxplaybook.com</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="website-dot"></span>
+              <span class="website-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+        <a href="https://bballplaybook.com" target="_blank" class="website-card">
+          <img src="images/site-bball.png" alt="bballplaybook.com" class="website-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="website-thumb-placeholder" style="display:none;">🌐</div>
+          <div class="website-card-body">
+            <div class="website-card-left">
+              <span class="website-name">BBall Playbook</span>
+              <span class="website-url">bballplaybook.com</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="website-dot"></span>
+              <span class="website-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+        <a href="https://padeljuju.com" target="_blank" class="website-card">
+          <img src="images/site-padel.png" alt="padeljuju.com" class="website-thumb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+          <div class="website-thumb-placeholder" style="display:none;">🌐</div>
+          <div class="website-card-body">
+            <div class="website-card-left">
+              <span class="website-name">Padel Juju</span>
+              <span class="website-url">padeljuju.com</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="website-dot"></span>
+              <span class="website-arrow">↗</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- VIDEOS -->
+  <section id="videos">
+    <div class="container">
+      <p class="section-label">Editing Style</p>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:2rem;">
+        A 3-part series I edited — watch how I structure hooks, pacing, and storytelling across reels.
+      </p>
+      <div class="videos-grid">
+        <div class="video-card">
+          <p class="video-part">Part 1</p>
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/p/DSnJY2WD257/"
+            data-instgrm-version="14"
+            style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;padding:0;width:100%;">
+          </blockquote>
+        </div>
+        <div class="video-card">
+          <p class="video-part">Part 2</p>
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/p/DSxTvT1ic0o/"
+            data-instgrm-version="14"
+            style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;padding:0;width:100%;">
+          </blockquote>
+        </div>
+        <div class="video-card">
+          <p class="video-part">Part 3</p>
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/p/DSz0V7iD2Ln/"
+            data-instgrm-version="14"
+            style="background:#fff;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:0;max-width:100%;padding:0;width:100%;">
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- THUMBNAILS -->
+  <section id="thumbnails">
+    <div class="container">
+      <p class="section-label">YouTube Thumbnails</p>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
+        Thumbnails I've designed to drive clicks and views on YouTube.
+      </p>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" id="thumbPrev">&#8592;</button>
+        <div class="carousel-track-outer">
+          <div class="carousel-track" id="thumbTrack"></div>
+        </div>
+        <button class="carousel-btn next" id="thumbNext">&#8594;</button>
+      </div>
+      <div class="carousel-dots" id="thumbDots"></div>
+      <p class="carousel-counter" id="thumbCounter"></p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="container">
+      <p class="section-label">Results &amp; Insights</p>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
+        These are sample performance insights I provide to my clients — real data from content I've managed and edited.
+      </p>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" id="carouselPrev">&#8592;</button>
+        <div class="carousel-track-outer">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slides generated by JS -->
+          </div>
+        </div>
+        <button class="carousel-btn next" id="carouselNext">&#8594;</button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots"></div>
+      <p class="carousel-counter" id="carouselCounter"></p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <h2 class="contact-heading">Let's work together.</h2>
+      <p class="contact-sub">Open to freelance projects, collaborations, and full-time opportunities.</p>
+      <div class="contact-links">
+        <a href="mailto:aironeusebio@gmail.com" class="contact-link">✉️ Email Me</a>
+        <a href="https://www.linkedin.com/in/airon-eusebio-398a1520b/" target="_blank" class="contact-link">💼 LinkedIn</a>
+        <a href="https://www.facebook.com/an.eusebioo/" target="_blank" class="contact-link">📘 Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-arrow prev" id="lightboxPrev">&#8592;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <button class="lightbox-arrow next" id="lightboxNext">&#8594;</button>
+    <p class="lightbox-counter" id="lightboxCounter"></p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Airon Noel Eusebio.</p>
+  </footer>
+
+  <script async src="//www.instagram.com/embed.js"></script>
+  <script>
+    // ── Dark mode ──
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', saved);
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // ── Lightbox ──
+    const lightbox    = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lbCounter   = document.getElementById('lightboxCounter');
+    let lbIndex = 0;
+    let lbImages = [];
+
+    function openLightbox(index, images) {
+      lbImages = images;
+      lbIndex = index;
+      lightboxImg.src = lbImages[lbIndex];
+      lightboxImg.alt = `Image ${lbIndex + 1}`;
+      lbCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function moveLightbox(dir) {
+      lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+      lightboxImg.src = lbImages[lbIndex];
+      lightboxImg.alt = `Image ${lbIndex + 1}`;
+      lbCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => moveLightbox(-1));
+    document.getElementById('lightboxNext').addEventListener('click', () => moveLightbox(1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft')  moveLightbox(-1);
+      if (e.key === 'ArrowRight') moveLightbox(1);
+      if (e.key === 'Escape')     closeLightbox();
+    });
+
+    // ── Carousel factory ──
+    function makeCarousel({ trackId, prevId, nextId, dotsId, counterId, total, filePrefix, fileExt, aspect, placeholder }) {
+      const visible = () => window.innerWidth <= 420 ? 1 : window.innerWidth <= 700 ? 2 : 3;
+      const track   = document.getElementById(trackId);
+      const dotsEl  = document.getElementById(dotsId);
+      const counterEl = document.getElementById(counterId);
+      const prevBtn = document.getElementById(prevId);
+      const nextBtn = document.getElementById(nextId);
+      let current = 0;
+
+      // Build image list for lightbox
+      const images = Array.from({length: total}, (_, i) => `${filePrefix}${i + 1}.${fileExt}`);
+
+      // Build slides
+      for (let i = 1; i <= total; i++) {
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        slide.style.cursor = 'pointer';
+        slide.addEventListener('click', () => openLightbox(i - 1, images));
+
+        const img = document.createElement('img');
+        img.src = `${filePrefix}${i}.${fileExt}`;
+        img.alt = `${placeholder} #${i}`;
+        img.loading = 'lazy';
+        img.style.aspectRatio = aspect;
+        img.onerror = function () {
+          this.style.display = 'none';
+          const ph = document.createElement('div');
+          ph.className = 'slide-placeholder';
+          ph.style.aspectRatio = aspect;
+          ph.innerHTML = `<span>🖼️</span>${filePrefix.split('/').pop()}${i}.${fileExt}`;
+          slide.appendChild(ph);
+        };
+        slide.appendChild(img);
+        track.appendChild(slide);
+      }
+
+      function buildDots() {
+        dotsEl.innerHTML = '';
+        const vis = visible();
+        const dotCount = Math.ceil(total / vis);
+        for (let i = 0; i < dotCount; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `Go to group ${i + 1}`);
+          dot.addEventListener('click', () => goTo(i * vis));
+          dotsEl.appendChild(dot);
+        }
+      }
+
+      function update() {
+        const vis = visible();
+        const slideWidth = track.parentElement.offsetWidth / vis;
+        track.style.transform = `translateX(-${current * (slideWidth + 16)}px)`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current >= total - vis;
+        counterEl.textContent = `${current + 1} – ${Math.min(current + vis, total)} of ${total}`;
+        const dots = dotsEl.querySelectorAll('.carousel-dot');
+        const activeDot = Math.floor(current / vis);
+        dots.forEach((d, i) => d.classList.toggle('active', i === activeDot));
+      }
+
+      function goTo(index) {
+        const vis = visible();
+        current = Math.max(0, Math.min(index, total - vis));
+        update();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - visible()));
+      nextBtn.addEventListener('click', () => goTo(current + visible()));
+
+      buildDots();
+      update();
+      window.addEventListener('resize', () => { buildDots(); update(); });
+    }
+
+    // ── Insights carousel ──
+    makeCarousel({
+      trackId: 'carouselTrack', prevId: 'carouselPrev', nextId: 'carouselNext',
+      dotsId: 'carouselDots', counterId: 'carouselCounter',
+      total: 15, filePrefix: 'images/work-', fileExt: 'PNG',
+      aspect: '9/16', placeholder: 'Viral post insight'
+    });
+
+    // ── Thumbnails carousel ──
+    makeCarousel({
+      trackId: 'thumbTrack', prevId: 'thumbPrev', nextId: 'thumbNext',
+      dotsId: 'thumbDots', counterId: 'thumbCounter',
+      total: 10, filePrefix: 'images/thumb-', fileExt: 'png',
+      aspect: '16/9', placeholder: 'YouTube thumbnail'
+    });
+  </script>
+</body>
+</html>
