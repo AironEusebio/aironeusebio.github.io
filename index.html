@@ -114,7 +114,14 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-heading {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
     }
 
     /* ── Hero ── */
@@ -696,6 +703,7 @@
   <section id="about">
     <div class="container">
       <p class="section-label">About</p>
+      <h2 class="section-heading">Who I Am</h2>
       <p class="about-text">
         I'm a <strong>Social Media Manager</strong> and <strong>Video Editor</strong> with a background as a
         <strong>Software Engineer</strong> — a rare combination that lets me blend creativity with a
@@ -714,6 +722,7 @@
   <section id="services">
     <div class="container">
       <p class="section-label">What I Do</p>
+      <h2 class="section-heading">Services</h2>
       <div class="services-grid">
         <div class="service-card">
           <div class="service-icon">🎬</div>
@@ -750,6 +759,7 @@
   <section id="websites">
     <div class="container">
       <p class="section-label">Websites I Manage</p>
+      <h2 class="section-heading">Web Projects</h2>
       <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0;">
         Live websites I currently manage and maintain for clients.
       </p>
@@ -820,6 +830,7 @@
   <section id="videos">
     <div class="container">
       <p class="section-label">Editing Style</p>
+      <h2 class="section-heading">Featured Reels</h2>
       <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:2rem;">
         A 3-part series I edited — watch how I structure hooks, pacing, and storytelling across reels.
       </p>
@@ -858,6 +869,7 @@
   <section id="thumbnails">
     <div class="container">
       <p class="section-label">YouTube Thumbnails</p>
+      <h2 class="section-heading">Thumbnail Designs</h2>
       <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
         Thumbnails I've designed to drive clicks and views on YouTube.
       </p>
@@ -879,6 +891,7 @@
   <section id="work">
     <div class="container">
       <p class="section-label">Results &amp; Insights</p>
+      <h2 class="section-heading">Post Insights</h2>
       <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
         These are sample performance insights I provide to my clients — real data from content I've managed and edited.
       </p>
@@ -978,8 +991,8 @@
     });
 
     // ── Carousel factory ──
-    function makeCarousel({ trackId, prevId, nextId, dotsId, counterId, total, filePrefix, fileExt, aspect, placeholder }) {
-      const visible = () => window.innerWidth <= 420 ? 1 : window.innerWidth <= 700 ? 2 : 3;
+    function makeCarousel({ trackId, prevId, nextId, dotsId, counterId, total, filePrefix, fileExt, aspect, placeholder, visibleOverride }) {
+      const visible = () => visibleOverride !== undefined ? visibleOverride : (window.innerWidth <= 420 ? 1 : window.innerWidth <= 700 ? 2 : 3);
       const track   = document.getElementById(trackId);
       const dotsEl  = document.getElementById(dotsId);
       const counterEl = document.getElementById(counterId);
@@ -1066,7 +1079,8 @@
       trackId: 'thumbTrack', prevId: 'thumbPrev', nextId: 'thumbNext',
       dotsId: 'thumbDots', counterId: 'thumbCounter',
       total: 10, filePrefix: 'images/thumb-', fileExt: 'png',
-      aspect: '16/9', placeholder: 'YouTube thumbnail'
+      aspect: '16/9', placeholder: 'YouTube thumbnail',
+      visibleOverride: window.innerWidth <= 420 ? 1 : 2
     });
   </script>
 </body>
